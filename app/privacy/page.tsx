@@ -39,6 +39,20 @@ export default function PrivacyPage() {
           opt in inside the app — to personalize your mission experience.
         </p>
 
+        <h2 className="font-display text-3xl text-bone">Third-party AI (OpenAI)</h2>
+        <p>
+          Some optional features in the iOS app are powered by OpenAI
+          (openai.com), a third-party AI service. When you use these features,
+          the relevant data is sent to OpenAI to generate a response: for the AI
+          Coach, the chat messages you send and related challenge context; for
+          food, menu, and nutrition-label photo analysis, the photo you capture
+          (used only when on-device analysis is unavailable). OpenAI processes
+          this data to return a result and does not use API data to train its
+          models. The app asks for your permission before your data is first
+          sent to OpenAI, and you can decline and still use every other part of
+          the app.
+        </p>
+
         <h2 className="font-display text-3xl text-bone">Contact</h2>
         <p>
           Questions about this policy can be sent to{" "}
