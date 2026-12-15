@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Product } from "./types";
+import { publicCatalogReady } from "./public-site";
 
 let _client: SupabaseClient | null = null;
 
@@ -23,6 +24,8 @@ export function supabase(): SupabaseClient {
 }
 
 export async function getPublicProducts(): Promise<Product[]> {
+  // Fail closed until Mission Creation supplies the approved commercial catalogue.
+  if (!publicCatalogReady()) return [];
   try {
     const { data, error } = await supabase().rpc("get_public_products");
     if (error) {
