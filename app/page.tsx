@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getImageProps } from "next/image";
 import { getPublicProducts } from "@/lib/supabase";
 import ProductCard from "@/components/ProductCard";
 import AppStoreButton from "@/components/AppStoreButton";
@@ -14,6 +15,15 @@ export const revalidate = 300;
 export default async function HomePage() {
   const products = await getPublicProducts();
   const featured = products.slice(0, 8);
+  // Art direction uses the original Jaeger app backgrounds at their native aspect ratios.
+  const desktop = getImageProps({
+    src: "/images/jaeger/mountain-bg.jpg", alt: "", width: 1536, height: 1024,
+    sizes: "100vw", quality: 80,
+  }).props;
+  const mobile = getImageProps({
+    src: "/images/jaeger/landing-bg.png", alt: "", width: 1024, height: 1536,
+    sizes: "100vw", quality: 80, loading: "eager", fetchPriority: "high",
+  }).props;
 
   return (
     <>
@@ -22,24 +32,29 @@ export default async function HomePage() {
         url: SITE_URL, slogan: "Stay Sharp. Stay Strong.", sameAs: [APP_STORE_URL],
       }) }} />
       {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_rgba(229,200,122,0.10),_transparent_60%)]" />
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-20 pb-28 lg:pt-32 lg:pb-40">
-          <div className="font-label text-[11px] uppercase tracking-widest2 text-gold animate-rise">
+      <section className="jaeger-cinematic-hero relative isolate overflow-hidden">
+        <picture aria-hidden="true" className="absolute inset-0 -z-20 block">
+          <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes={desktop.sizes} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img {...mobile} className="h-full w-full object-cover object-[50%_38%] md:object-center" />
+        </picture>
+        <div aria-hidden="true" className="jaeger-cinematic-overlay absolute inset-0 -z-10" />
+        <div className="relative mx-auto flex min-h-[min(82svh,860px)] max-w-7xl flex-col justify-end px-6 pb-16 pt-40 md:justify-center md:py-28 lg:px-10">
+          <div className="font-label text-[11px] uppercase tracking-widest2 text-gold animate-rise motion-reduce:animate-none">
             Your health. Your mission.
           </div>
 
-          <h1 className="mt-6 font-display font-light text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.95] text-bone max-w-5xl animate-rise" style={{ animationDelay: "120ms" }}>
+          <h1 className="mt-6 font-display font-light text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.95] text-bone max-w-5xl animate-rise motion-reduce:animate-none" style={{ animationDelay: "120ms" }}>
             <em className="text-gold not-italic">Stay Sharp.</em>
             <br />
             Stay Strong.
           </h1>
 
-          <p className="mt-8 max-w-prose2 text-lg text-mist leading-relaxed animate-rise" style={{ animationDelay: "220ms" }}>
+          <p className="mt-6 max-w-[48ch] text-base text-bone leading-relaxed animate-rise motion-reduce:animate-none sm:text-lg" style={{ animationDelay: "220ms" }}>
             Jaeger brings nutrition, training and Focus together in structured lifestyle missions. Build healthier routines with personalized wellness support, one mission at a time.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4 animate-rise" style={{ animationDelay: "320ms" }}>
+          <div className="mt-10 flex flex-wrap items-center gap-4 animate-rise motion-reduce:animate-none" style={{ animationDelay: "320ms" }}>
             <AppStoreButton />
             <Link
               href="/products"
