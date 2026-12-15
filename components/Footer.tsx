@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { APP_STORE_URL } from "@/lib/public-site";
+import { APP_STORE_URL, publicCatalogReady } from "@/lib/public-site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-white/5 mt-24">
+    <footer className="border-t border-white/5">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-12 grid gap-10 md:grid-cols-3">
         <div>
           <div className="font-display text-3xl">
@@ -21,8 +21,8 @@ export default function Footer() {
           </div>
           <ul className="mt-4 space-y-2 text-sm text-mist">
             <li>
-              <Link href="/products" className="hover:text-bone">
-                Catalog
+              <Link href={publicCatalogReady() ? "/products" : "/#pillars"} className="hover:text-bone">
+                {publicCatalogReady() ? "Catalog" : "Our approach"}
               </Link>
             </li>
             <li>
@@ -53,8 +53,7 @@ export default function Footer() {
             On iOS
           </div>
           <p className="mt-4 text-sm text-mist max-w-xs leading-relaxed">
-            The full Jaeger experience — missions, voice-guided training, AI
-            coaching — lives in the app.
+            Explore Jaeger’s structured lifestyle experience and wellness support in the app.
           </p>
           <a
             href={APP_STORE_URL}
