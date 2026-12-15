@@ -60,8 +60,8 @@
 .jaeger-cinematic-overlay {
   background: linear-gradient(180deg,
     rgba(7, 10, 16, 0.08) 0%,
-    rgba(7, 10, 16, 0.20) 30%,
-    rgba(7, 10, 16, 0.88) 62%,
+    rgba(7, 10, 16, 0.32) 28%,
+    rgba(7, 10, 16, 0.94) 60%,
     #070A10 100%);
 }
 @media (min-width: 768px) {
