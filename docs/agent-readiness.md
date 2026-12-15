@@ -23,7 +23,8 @@ For Level 2 recommendation, agree an approved versioned projection with mission 
 5. Smoke tests simulate user agents, not verified bot IPs. Verify real hosting protection/firewall rules separately.
 
 ## Public discovery and indexing — release verification
-- Check DNS, HTTPS and single canonical www origin, apex redirects, HTTP 200 on approved routes, crawlable SSR HTML, metadata, JSON-LD, sitemap, robots and absence of unintended noindex.
+- Pre-preview domain audit: Vercel reports jaegerlongevity.com verified with no redirect and does not list www.jaegerlongevity.com as a project domain. Canonical site origin corrected to the verified apex. No DNS or project-domain changes made. Confirm any www redirect independently before release.
+- Check DNS, HTTPS and single canonical apex origin https://jaegerlongevity.com; verify www redirect if configured, HTTP 200 on approved routes, crawlable SSR HTML, metadata, JSON-LD, sitemap, robots and absence of unintended noindex.
 - Confirm Google Search Console and Bing Webmaster Tools property ownership; submit sitemap only after approved public release. Inspect URL index status, crawl reports and errors. Use IndexNow only for changed published URLs if separately configured.
 - Check actual requests for Googlebot, bingbot, OAI-SearchBot, Claude-SearchBot and PerplexityBot using provider guidance and verified IPs where available. Test user-directed fetches separately. Do not broadly disable firewalls or authenticate bots via user-agent alone.
 - Platform guidance: https://developers.openai.com/api/docs/bots ; https://developers.google.com/search/docs/fundamentals/ai-optimization-guide ; https://www.bing.com/webmasters/help/bing-webmaster-guidelines-30fba23a ; https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler ; https://docs.perplexity.ai/guides/bots
