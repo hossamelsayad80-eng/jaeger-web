@@ -104,6 +104,7 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
+          <p className="mt-10 text-sm text-mist"><Link href="/approach" className="text-gold underline underline-offset-4">Our wellness approach and references</Link></p>
         </div>
       </section>
 
