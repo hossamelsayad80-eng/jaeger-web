@@ -26,6 +26,9 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/approach" className="hover:text-bone">Wellness approach &amp; references</Link>
+            </li>
+            <li>
               <Link href="/contact" className="hover:text-bone">
                 Contact
               </Link>
