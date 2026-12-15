@@ -6,7 +6,7 @@ const base = process.argv[2];
 if (!base) throw new Error("Provide base URL");
 const ready = process.argv.includes("--catalog-ready");
 const publicPolicy = process.argv.includes("--public-policy");
-const origin = "https://www.jaegerlongevity.com";
+const origin = "https://jaegerlongevity.com";
 const store = "https://apps.apple.com/us/app/jaeger-longevity/id6758588226";
 const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
 const headers = bypass ? { "x-vercel-protection-bypass": bypass } : {};
@@ -21,7 +21,7 @@ const html = await home.text();
 for (const text of ["Stay Sharp.", "Stay Strong.", "Nutrition", "Training", "Focus", store, "/approach"]) assert.ok(html.includes(text), "Missing homepage information: " + text);
 const structured = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
 assert.ok(structured.some(o => o["@type"] === "Organization" && o.name === "Jaeger Longevity" && o.url === origin && o.sameAs?.includes(store)));
-assert.match(html, /rel="canonical"[^>]*href="https:\/\/www\.jaegerlongevity\.com\/?"/);
+assert.match(html, /rel="canonical"[^>]*href="https:\/\/jaegerlongevity\.com\/?"/);
 const robots = await get("/robots.txt");
 assert.equal(robots.status, 200);
 const robotText = await robots.text();
@@ -31,7 +31,7 @@ if (publicPolicy) {
   assert.match(robotText, /^Disallow:\s*\/coach\s*$/mi);
   assert.match(robotText, /^Disallow:\s*\/api\/coach\s*$/mi);
   assert.doesNotMatch(robotText, /^Disallow:\s*\/\s*$/mi);
-  assert.match(robotText, /Sitemap:\s*https:\/\/www\.jaegerlongevity\.com\/sitemap\.xml/i);
+  assert.match(robotText, /Sitemap:\s*https:\/\/jaegerlongevity\.com\/sitemap\.xml/i);
   assert.doesNotMatch(home.headers.get("x-robots-tag") ?? "", /noindex/i);
 } else {
   assert.match(robotText, /^Disallow:\s*\/\s*$/mi);
