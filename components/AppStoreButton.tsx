@@ -1,3 +1,5 @@
+import { APP_STORE_URL } from "@/lib/public-site";
+
 type Variant = "solid" | "ghost";
 
 export default function AppStoreButton({
@@ -9,7 +11,7 @@ export default function AppStoreButton({
   label?: string;
   className?: string;
 }) {
-  const href = process.env.NEXT_PUBLIC_APP_STORE_URL ?? "#";
+  const href = APP_STORE_URL;
   const base =
     "inline-flex items-center justify-center gap-2 px-5 py-3 font-label text-[11px] uppercase tracking-widest2 transition-colors";
   const styles =

@@ -1,17 +1,17 @@
 import Link from "next/link";
+import { APP_STORE_URL, publicCatalogReady } from "@/lib/public-site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-white/5 mt-24">
+    <footer className="border-t border-white/5">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-12 grid gap-10 md:grid-cols-3">
         <div>
           <div className="font-display text-3xl">
             Jaeger<span className="text-gold">.</span>
           </div>
           <p className="mt-3 max-w-xs text-sm text-mist leading-relaxed">
-            Missions for a longer, sharper life. Nutrition, training, focus —
-            finite transformations, no subscriptions.
+            Stay Sharp. Stay Strong. Structured nutrition, training and Focus missions for everyday wellness.
           </p>
         </div>
 
@@ -21,9 +21,12 @@ export default function Footer() {
           </div>
           <ul className="mt-4 space-y-2 text-sm text-mist">
             <li>
-              <Link href="/products" className="hover:text-bone">
-                Catalog
+              <Link href={publicCatalogReady() ? "/products" : "/#pillars"} className="hover:text-bone">
+                {publicCatalogReady() ? "Catalog" : "Our approach"}
               </Link>
+            </li>
+            <li>
+              <Link href="/approach" className="hover:text-bone">Wellness approach &amp; references</Link>
             </li>
             <li>
               <Link href="/contact" className="hover:text-bone">
@@ -53,11 +56,10 @@ export default function Footer() {
             On iOS
           </div>
           <p className="mt-4 text-sm text-mist max-w-xs leading-relaxed">
-            The full Jaeger experience — missions, voice-guided training, AI
-            coaching — lives in the app.
+            Explore Jaeger’s structured lifestyle experience and wellness support in the app.
           </p>
           <a
-            href={process.env.NEXT_PUBLIC_APP_STORE_URL ?? "#"}
+            href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-block px-4 py-2 border border-gold/60 text-gold text-xs font-label uppercase tracking-widest2 hover:bg-gold hover:text-ink transition-colors"

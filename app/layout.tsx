@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Syne, DM_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
+import { SITE_URL, isPreview } from "@/lib/public-site";
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
@@ -24,23 +25,23 @@ const body = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.jaegerlongevity.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Jaeger Longevity — Missions for a longer, sharper life",
+    default: "Jaeger Longevity — Stay Sharp. Stay Strong.",
     template: "%s — Jaeger Longevity",
   },
   description:
-    "Finite, mission-based transformations across nutrition, training, and mental focus. Built for the long game.",
+    "Structured lifestyle missions combining nutrition, training, Focus and personalized wellness support.",
   openGraph: {
     title: "Jaeger Longevity",
     description:
-      "Finite, mission-based transformations across nutrition, training, and mental focus.",
-    url: "https://www.jaegerlongevity.com",
+      "Structured lifestyle missions combining nutrition, training and Focus.",
+    url: SITE_URL,
     siteName: "Jaeger Longevity",
     type: "website",
   },
   twitter: { card: "summary_large_image", title: "Jaeger Longevity" },
-  robots: { index: true, follow: true },
+  robots: { index: !isPreview, follow: !isPreview },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -13,6 +13,14 @@ const nextConfig: NextConfig = {
     ],
   },
   reactStrictMode: true,
+  async headers() {
+    const noIndex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [
+      { source: "/coach/:path*", headers: noIndex },
+      { source: "/api/coach/:path*", headers: noIndex },
+      ...(process.env.VERCEL_ENV === "preview" ? [{ source: "/:path*", headers: noIndex }] : []),
+    ];
+  },
 };
 
 export default nextConfig;
