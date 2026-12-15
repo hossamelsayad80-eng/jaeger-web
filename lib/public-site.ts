@@ -1,4 +1,4 @@
-export const SITE_URL = "https://www.jaegerlongevity.com";
+export const SITE_URL = "https://jaegerlongevity.com";
 export const APP_STORE_URL = "https://apps.apple.com/us/app/jaeger-longevity/id6758588226";
 export const BRAND_TAGLINE = "Stay Sharp. Stay Strong.";
 export const isPreview = process.env.VERCEL_ENV === "preview";
