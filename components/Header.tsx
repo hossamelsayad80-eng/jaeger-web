@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { APP_STORE_URL } from "@/lib/public-site";
+import { APP_STORE_URL, publicCatalogReady } from "@/lib/public-site";
 
 export default function Header() {
   return (
@@ -12,9 +12,9 @@ export default function Header() {
         >
           Jaeger<span className="text-gold">.</span>
         </Link>
-        <nav className="flex items-center gap-8 font-label text-[11px] uppercase tracking-widest2 text-mist">
-          <Link href="/products" className="hover:text-bone transition-colors">
-            Catalog
+        <nav className="flex items-center gap-4 sm:gap-8 font-label text-[11px] uppercase tracking-widest2 text-mist">
+          <Link href={publicCatalogReady() ? "/products" : "/#pillars"} className="hover:text-bone transition-colors">
+            {publicCatalogReady() ? "Catalog" : "Approach"}
           </Link>
           <Link href="/contact" className="hover:text-bone transition-colors">
             Contact
