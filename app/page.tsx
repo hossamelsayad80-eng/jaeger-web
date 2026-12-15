@@ -2,6 +2,10 @@ import Link from "next/link";
 import { getPublicProducts } from "@/lib/supabase";
 import ProductCard from "@/components/ProductCard";
 import AppStoreButton from "@/components/AppStoreButton";
+import { SITE_URL, APP_STORE_URL, safeJsonLd } from "@/lib/public-site";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: SITE_URL + "/" } };
 
 // Revalidate the homepage every 5 minutes so product changes show up
 // without you redeploying.
@@ -13,24 +17,26 @@ export default async function HomePage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({
+        "@context": "https://schema.org", "@type": "Organization", name: "Jaeger Longevity",
+        url: SITE_URL, slogan: "Stay Sharp. Stay Strong.", sameAs: [APP_STORE_URL],
+      }) }} />
       {/* HERO */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_rgba(229,200,122,0.10),_transparent_60%)]" />
         <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-20 pb-28 lg:pt-32 lg:pb-40">
           <div className="font-label text-[11px] uppercase tracking-widest2 text-gold animate-rise">
-            Built for the long game
+            Your health. Your mission.
           </div>
 
           <h1 className="mt-6 font-display font-light text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.95] text-bone max-w-5xl animate-rise" style={{ animationDelay: "120ms" }}>
-            Missions for a <em className="text-gold not-italic">longer,</em>
+            <em className="text-gold not-italic">Stay Sharp.</em>
             <br />
-            sharper life.
+            Stay Strong.
           </h1>
 
           <p className="mt-8 max-w-prose2 text-lg text-mist leading-relaxed animate-rise" style={{ animationDelay: "220ms" }}>
-            Jaeger replaces the subscription treadmill with finite, mission-based
-            transformations across three pillars — nutrition, training, mental focus.
-            Every mission has a beginning, a middle, and a measurable end.
+            Jaeger brings nutrition, training and Focus together in structured lifestyle missions. Build healthier routines with personalized wellness support, one mission at a time.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4 animate-rise" style={{ animationDelay: "320ms" }}>
@@ -52,7 +58,7 @@ export default async function HomePage() {
             Three Pillars
           </div>
           <h2 className="mt-3 font-display font-light text-4xl lg:text-5xl text-bone max-w-3xl">
-            Built on what actually moves the needle.
+            Three pillars. One coordinated experience.
           </h2>
 
           <div className="mt-14 grid gap-10 md:grid-cols-3">
@@ -60,17 +66,17 @@ export default async function HomePage() {
               {
                 n: "01",
                 title: "Nutrition",
-                body: "Macro-targeted meals, dialed in to your mission. No counting, no guesswork — eat the mission.",
+                body: "Balanced nutrition guidance, recipes and practical everyday food choices.",
               },
               {
                 n: "02",
                 title: "Training",
-                body: "Voice-guided sessions, AirPlay-ready video, on-device rep counting. Train anywhere, scale infinitely.",
+                body: "Guided exercise and strength training suited to your capabilities and lifestyle.",
               },
               {
                 n: "03",
-                title: "Mental Focus",
-                body: "Breathwork, audio protocols, and AI coaching tuned to where you are in the mission — not a generic feed.",
+                title: "Focus",
+                body: "Guided routines supporting focus, relaxation and everyday wellbeing.",
               },
             ].map((p) => (
               <div key={p.n} className="group">
@@ -126,8 +132,7 @@ export default async function HomePage() {
             The full experience lives in the app.
           </h2>
           <p className="mt-5 max-w-prose2 mx-auto text-mist">
-            Missions, voice-guided training, AirPlay rep counting, AI coaching,
-            HealthKit. Web is the window — the app is the work.
+            Explore Jaeger on iOS. Lifestyle and wellness support, not medical treatment or medication management.
           </p>
           <div className="mt-8 flex justify-center">
             <AppStoreButton />

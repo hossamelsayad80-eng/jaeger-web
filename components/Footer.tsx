@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { APP_STORE_URL } from "@/lib/public-site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -10,8 +11,7 @@ export default function Footer() {
             Jaeger<span className="text-gold">.</span>
           </div>
           <p className="mt-3 max-w-xs text-sm text-mist leading-relaxed">
-            Missions for a longer, sharper life. Nutrition, training, focus —
-            finite transformations, no subscriptions.
+            Stay Sharp. Stay Strong. Structured nutrition, training and Focus missions for everyday wellness.
           </p>
         </div>
 
@@ -57,7 +57,7 @@ export default function Footer() {
             coaching — lives in the app.
           </p>
           <a
-            href={process.env.NEXT_PUBLIC_APP_STORE_URL ?? "#"}
+            href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-block px-4 py-2 border border-gold/60 text-gold text-xs font-label uppercase tracking-widest2 hover:bg-gold hover:text-ink transition-colors"

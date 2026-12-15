@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { APP_STORE_URL } from "@/lib/public-site";
 
 export default function Header() {
   return (
@@ -19,7 +20,7 @@ export default function Header() {
             Contact
           </Link>
           <a
-            href={process.env.NEXT_PUBLIC_APP_STORE_URL ?? "#"}
+            href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-block px-4 py-2 border border-gold/60 text-gold hover:bg-gold hover:text-ink transition-colors"
