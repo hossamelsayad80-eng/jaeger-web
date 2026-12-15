@@ -3,7 +3,7 @@ import { getImageProps } from "next/image";
 import { getPublicProducts } from "@/lib/supabase";
 import ProductCard from "@/components/ProductCard";
 import AppStoreButton from "@/components/AppStoreButton";
-import { SITE_URL, APP_STORE_URL, safeJsonLd } from "@/lib/public-site";
+import { SITE_URL, APP_STORE_URL, safeJsonLd, publicCatalogReady } from "@/lib/public-site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { alternates: { canonical: SITE_URL + "/" } };
@@ -13,7 +13,7 @@ export const metadata: Metadata = { alternates: { canonical: SITE_URL + "/" } };
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const products = await getPublicProducts();
+  const products = publicCatalogReady() ? await getPublicProducts() : [];
   const featured = products.slice(0, 8);
   // Art direction uses the original Jaeger app backgrounds at their native aspect ratios.
   const desktop = getImageProps({
@@ -33,41 +33,41 @@ export default async function HomePage() {
       }) }} />
       {/* HERO */}
       <section className="jaeger-cinematic-hero relative isolate overflow-hidden">
-        <picture aria-hidden="true" className="absolute inset-0 -z-20 block">
+        <picture aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 block">
           <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes={desktop.sizes} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img {...mobile} className="h-full w-full object-cover object-[50%_38%] md:object-center" />
+          <img {...mobile} className="block h-full w-full object-cover object-[50%_25%] md:object-center" />
         </picture>
-        <div aria-hidden="true" className="jaeger-cinematic-overlay absolute inset-0 -z-10" />
-        <div className="relative mx-auto flex min-h-[min(82svh,860px)] max-w-7xl flex-col justify-end px-6 pb-16 pt-40 md:justify-center md:py-28 lg:px-10">
-          <div className="font-label text-[11px] uppercase tracking-widest2 text-gold animate-rise motion-reduce:animate-none">
+        <div aria-hidden="true" className="pointer-events-none jaeger-cinematic-overlay absolute inset-0 z-10" />
+        <div className="relative z-20 mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl flex-col justify-end px-6 pb-10 pt-[clamp(12rem,38svh,24rem)] md:min-h-[min(82svh,860px)] md:justify-center md:py-24 lg:px-10">
+          <div className="font-label text-[11px] uppercase tracking-widest2 text-gold">
             Your health. Your mission.
           </div>
 
-          <h1 className="mt-6 font-display font-light text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.95] text-bone max-w-5xl animate-rise motion-reduce:animate-none" style={{ animationDelay: "120ms" }}>
+          <h1 className="mt-6 font-display font-light text-[clamp(2.75rem,8.5vw,6.5rem)] leading-[0.98] text-bone max-w-5xl">
             <em className="text-gold not-italic">Stay Sharp.</em>
             <br />
             Stay Strong.
           </h1>
 
-          <p className="mt-6 max-w-[48ch] text-base text-bone leading-relaxed animate-rise motion-reduce:animate-none sm:text-lg" style={{ animationDelay: "220ms" }}>
+          <p className="mt-6 max-w-[48ch] text-base text-bone leading-relaxed sm:text-lg">
             Jaeger brings nutrition, training and Focus together in structured lifestyle missions. Build healthier routines with personalized wellness support, one mission at a time.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4 animate-rise motion-reduce:animate-none" style={{ animationDelay: "320ms" }}>
-            <AppStoreButton />
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <AppStoreButton label="Explore the app" className="min-h-[44px]" />
             <Link
-              href="/products"
-              className="font-label text-[11px] uppercase tracking-widest2 text-bone/80 hover:text-gold border-b border-bone/20 hover:border-gold pb-1 transition-colors"
+              href="#pillars"
+              className="inline-flex min-h-[44px] items-center font-label text-[11px] uppercase tracking-widest2 text-bone hover:text-gold underline underline-offset-8 decoration-gold/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
             >
-              Browse the catalog →
+              Explore the three pillars →
             </Link>
           </div>
         </div>
       </section>
 
       {/* THREE PILLARS */}
-      <section className="border-t border-white/5">
+      <section id="pillars" className="scroll-mt-20 border-t border-white/5">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 py-20 lg:py-28">
           <div className="font-label text-[11px] uppercase tracking-widest2 text-gold">
             Three Pillars
